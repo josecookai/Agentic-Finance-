@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 0 0% 100%;
+  --fg: 240 10% 3.9%;
+  --muted: 240 4.8% 46.9%;
+  --border: 240 5.9% 90%;
+  --card: 0 0% 100%;
+  --accent: 238 83% 55%;
+  --accent-fg: 0 0% 100%;
+}
+
+.dark {
+  --bg: 240 10% 3.9%;
+  --fg: 0 0% 98%;
+  --muted: 240 5% 64.9%;
+  --border: 240 3.7% 15.9%;
+  --card: 240 10% 5.9%;
+  --accent: 238 83% 60%;
+  --accent-fg: 0 0% 100%;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg text-fg antialiased;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji",
+    "Segoe UI Emoji";
+}
+
+* {
+  @apply border-border;
+}
+
+code,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}

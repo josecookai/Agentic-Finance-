@@ -1,0 +1,31 @@
+{
+  "name": "agentic-finance-poc",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev:api": "tsx watch src/api/dev.ts",
+    "start:api": "node dist/api/dev.js",
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "example:agent": "tsx examples/01_create_agent_and_wallet.ts",
+    "example:send-usdc": "tsx examples/02_send_usdc.ts",
+    "example:payment": "tsx examples/03_request_payment_and_approve.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^9.0.1",
+    "dotenv": "^16.4.5",
+    "fastify": "^4.28.1",
+    "nanoid": "^5.0.7",
+    "stripe": "^14.25.0",
+    "viem": "^2.21.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "agentic-finance-payments",
+  "description": "PoC tools for crypto transfers and fiat payment requests (approval-first).",
+  "tools": [
+    {
+      "name": "send_usdc",
+      "description": "Send USDC from an agent wallet to a destination address. Returns pending_approval or submitted.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "agent_id": { "type": "string" },
+          "from_wallet_id": { "type": "string" },
+          "chain": { "type": "string", "enum": ["base", "sol"] },
+          "to": { "type": "string" },
+          "amount": { "type": "string", "description": "USDC amount as string (e.g., \"5\")." }
+        },
+        "required": ["agent_id", "from_wallet_id", "chain", "to", "amount"]
+      }
+    },
+    {
+      "name": "request_payment",
+      "description": "Create a payment request that requires approval. After approval, returns a checkout_url (mock or Stripe).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "agent_id": { "type": "string" },
+          "merchant": { "type": "string" },
+          "amount": { "type": "number" },
+          "currency": { "type": "string", "enum": ["USD"] },
+          "reason": { "type": "string" },
+          "metadata": { "type": "object" }
+        },
+        "required": ["agent_id", "merchant", "amount"]
+      }
+    },
+    {
+      "name": "approve_payment",
+      "description": "Approve or reject a pending payment request; on approve returns checkout_url.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "payment_request_id": { "type": "string" },
+          "decision": { "type": "string", "enum": ["approve", "reject"] },
+          "approver": { "type": "string" },
+          "reason": { "type": "string" }
+        },
+        "required": ["payment_request_id", "decision", "approver"]
+      }
+    }
+  ]
+}
+

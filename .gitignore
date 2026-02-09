@@ -1,0 +1,14 @@
+node_modules
+dist
+.next
+.vercel
+.env
+.env.*
+!.env.example
+.DS_Store
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+coverage
+.turbo
+.cache
